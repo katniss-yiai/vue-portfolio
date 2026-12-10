@@ -1,0 +1,38 @@
+export const profile = {
+  name: 'katniss-yiai',
+  role: '前端開發學習者',
+  bio: '我用 HTML、CSS、JavaScript 和 Vue 練習把想法做成網頁。這裡收錄了我的互動遊戲與元件練習。',
+}
+
+export const projects = [
+  {
+    id: 'panda-memory', title: '熊貓翻翻樂', category: '互動遊戲', theme: 'peach',
+    art: ['🐼', '🎋', '🎋', '🐼'],
+    summary: '翻開兩張牌，找出成對的熊貓。',
+    description: '以 16 張卡片設計記憶配對遊戲。每次翻開兩張牌，比對圖案並記錄配對進度，直到找出所有配對。',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    id: 'color-vision', title: '色弱遊戲', category: '互動遊戲', theme: 'lilac',
+    art: ['', '', '', '', '', '', '', '', ''],
+    summary: '在時間內找出顏色不同的方塊。',
+    description: '在同色系的方塊中找出顏色有差異的一格。遊戲透過三個關卡練習倒數計時、難度變化與畫面更新。',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    id: 'vue-job-card', title: 'Vue 職缺卡片', category: '元件練習', theme: 'mint',
+    art: ['前端工程師', '前端開發', 'Vue'],
+    summary: '用 Vue 元件呈現職缺資訊。',
+    description: '把職稱與職缺資訊整理成可重用的卡片，練習使用 Vue 的單檔元件和 Tailwind CSS 排版。',
+    tags: ['Vue 3', 'JavaScript', 'Tailwind CSS'],
+  },
+]
+
+export const skills = [
+  { mark: 'H', name: 'HTML', detail: '用語意化標籤組織標題、內容與連結。', theme: 'peach' },
+  { mark: 'C', name: 'CSS', detail: '用 Flexbox、Grid 與媒體查詢調整網頁版面。', theme: 'lilac' },
+  { mark: 'JS', name: 'JavaScript', detail: '處理點擊事件、遊戲狀態與本機儲存。', theme: 'peach' },
+  { mark: 'V', name: 'Vue 3', detail: '用元件分工，透過 props 和 emits 傳遞資料與事件。', theme: 'mint' },
+  { mark: '↗', name: 'Vue Router', detail: '建立多個頁面，依路徑參數顯示作品。', theme: 'lilac' },
+  { mark: 'G', name: 'GitHub Pages', detail: '把靜態網站部署到 GitHub Pages。', theme: 'mint' },
+]
