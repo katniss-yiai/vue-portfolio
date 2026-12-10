@@ -1,0 +1,125 @@
+:root {
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+  color: #183b2d;
+  background: #f5f7ec;
+  line-height: 1.5;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button {
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background: #245c46;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding: .45rem .75rem;
+}
+button:hover:not(:disabled) { background: #174330; color: white; }
+button:disabled { opacity: .48; cursor: default; }
+button:focus-visible { outline: 3px solid #9b6323; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(19rem, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 75rem;
+  padding: 2rem 1.25rem;
+  margin: auto;
+}
+.machine {
+  overflow: hidden;
+  border: 2px solid #769984;
+  border-bottom: .55rem solid #769984;
+  border-radius: 2rem;
+  background: #c7e5cc;
+  box-shadow: 0 .8rem 2rem #1f4c3020, inset 0 0 0 .3rem #ffffff60;
+}
+.machine-header { padding: 1rem 1.5rem; text-align: center; }
+.machine-header h1 { font-size: clamp(1.85rem, 5vw, 3rem); letter-spacing: .12em; }
+.machine-header p { font-size: .95rem; letter-spacing: .23em; }
+.display {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0 1rem;
+  padding: .85rem;
+  background: #45785d;
+  border-radius: 1.3rem;
+  box-shadow: inset 0 .15rem .5rem #183b2d80;
+}
+.drink {
+  overflow: hidden;
+  border-radius: .8rem;
+  background: #f9fbf0;
+  border-bottom: .3rem solid #a2c5aa;
+}
+.drink-image {
+  aspect-ratio: 1;
+  background-color: #e8f5e9;
+  background-image: url("drinks.png");
+  background-size: 300% 200%;
+  background-position: var(--column) var(--row);
+}
+.drink-info { padding: .65rem; }
+.drink-heading, .drink-actions, .cart-header, .totals div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.drink-heading { flex-wrap: wrap; }
+.drink-title { font-size: 1.05rem; }
+.price, .quantity { font-size: .875rem; white-space: nowrap; }
+.drink-actions { margin-top: .45rem; flex-wrap: wrap; }
+.drink-actions button { padding-inline: .6rem; }
+.machine-base { padding: 0 1rem; }
+.machine-base img { display: block; width: 100%; height: auto; }
+.cart, dialog {
+  border: 1px solid #bdd4bc;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  background: #fffef8;
+  box-shadow: 0 .65rem 1.5rem #1f4c3010;
+}
+.cart-header h2 { font-size: 1.5rem; }
+.cups { background: #e5f3e4; border-radius: 1rem; padding: .25rem .7rem; white-space: nowrap; }
+.empty { padding: 2rem 0; text-align: center; color: #526b5b; }
+.items { padding: 0; list-style: none; margin: .65rem 0 0; }
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid #e1ebde;
+}
+.item-price { display: block; font-size: .875rem; color: #526b5b; }
+.stepper { display: flex; align-items: center; gap: .35rem; }
+.stepper span { min-width: 1.1rem; text-align: center; }
+.stepper button { width: 2.4rem; padding: 0; font-size: 1.25rem; }
+.secondary { background: #f1f7ec; color: #214a38; border-color: #a8c3ab; }
+.totals { margin: .9rem 0; }
+.totals div { margin: .3rem 0; }
+.totals dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total { border-top: 1px solid #ccdccc; padding-top: .65rem; font-size: 1.15rem; font-weight: 800; }
+.cart-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.status:empty { display: none; }
+.status { padding-top: .65rem; }
+dialog { width: min(26rem, calc(100% - 2rem)); color: inherit; }
+dialog::backdrop { background: #122c23aa; }
+#dialog-content { margin: .8rem 0 1.1rem; }
+#dialog-content ul { padding-left: 1.4rem; }
+@media (max-width: 800px) { .layout { grid-template-columns: minmax(0, 1fr); max-width: 43rem; } }
+@media (max-width: 480px) {
+  .layout { padding: 1rem .6rem; }
+  .display { margin-inline: .55rem; gap: .4rem; padding: .45rem; }
+  .drink-info { padding: .35rem; }
+  .drink-actions button { width: 100%; }
+  .cart { padding: .85rem; }
+}

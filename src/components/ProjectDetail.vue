@@ -18,6 +18,7 @@ defineProps({ project: { type: Object, required: true } })
         <p>{{ project.description }}</p>
         <h2>使用技術</h2>
         <ul class="tags"><li v-for="tag in project.tags" :key="tag">{{ tag }}</li></ul>
+        <a v-if="project.demo" class="button primary demo-button" :href="project.demo">開啟作品 <span aria-hidden="true">↗</span></a>
       </section>
     </div>
   </article>

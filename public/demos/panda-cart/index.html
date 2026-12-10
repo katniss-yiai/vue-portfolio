@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="熊貓販賣機，六款手搖茶飲與即時購物車。">
+<title>熊貓販賣機</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="layout">
+  <section class="machine" aria-labelledby="title">
+    <header class="machine-header">
+      <h1 id="title">熊貓販賣機</h1>
+      <p>手搖茶飲</p>
+    </header>
+    <div id="menu" class="display"></div>
+    <div class="machine-base">
+      <img src="panda-parade.png" width="2172" height="724" alt="五隻小熊貓在竹葉間揮手、喝手搖飲和打滾">
+    </div>
+  </section>
+  <section class="cart" aria-labelledby="cart-title">
+    <header class="cart-header">
+      <h2 id="cart-title">購物車</h2>
+      <span id="cups" class="cups">0 杯</span>
+    </header>
+    <p id="empty" class="empty">購物車是空的</p>
+    <ul id="items" class="items"></ul>
+    <dl class="totals">
+      <div><dt>折扣前金額</dt><dd id="subtotal">NT$0</dd></div>
+      <div><dt>滿 NT$200 折 NT$20</dt><dd id="discount">NT$0</dd></div>
+      <div class="total"><dt>應付金額</dt><dd id="total">NT$0</dd></div>
+    </dl>
+    <div class="cart-actions">
+      <button type="button" id="clear" class="secondary" disabled>清空購物車</button>
+      <button type="button" id="checkout" disabled>結帳</button>
+    </div>
+    <p id="status" role="status" class="status"></p>
+  </section>
+</main>
+<dialog id="confirmation" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-content"></div>
+    <div class="cart-actions">
+      <button value="cancel" class="secondary" autofocus>取消</button>
+      <button id="confirm-action" value="confirm">確認</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

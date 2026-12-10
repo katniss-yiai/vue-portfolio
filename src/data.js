@@ -10,6 +10,15 @@ export const profile = {
 
 export const projects = [
   {
+    id: 'panda-cart', title: '熊貓購物車', category: '前端應用',
+    image: './demos/panda-cart/panda-parade.png',
+    imageAlt: '五隻小熊貓在竹葉間揮手、喝飲料和打滾。',
+    demo: './demos/panda-cart/index.html',
+    summary: '在熊貓販賣機挑選飲料，試試購物車和模擬結帳。',
+    description: '販賣機提供六款飲料。加入購物車後可調整數量、查看優惠與金額，並進行模擬結帳。購物車內容會存到目前的瀏覽器。',
+    tags: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
+  },
+  {
     id: 'weather-card', title: '天氣小卡', category: '前端應用',
     image: weatherCardImage,
     imageAlt: '熊貓抱著一朵雲，背後有一輪太陽。',
@@ -42,6 +51,7 @@ export const projects = [
   },
   {
     id: 'color-vision', title: '色弱遊戲', category: '互動遊戲', theme: 'lilac',
+    demo: './demos/color-vision/index.html',
     art: ['', '', '', '', '', '', '', '', ''],
     summary: '在時間內找出顏色不同的方塊。',
     description: '在同色系的方塊中找出顏色有差異的一格。遊戲透過三個關卡練習倒數計時、難度變化與畫面更新。',

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>找色塊</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: #f1f5ef;
+      color: #182b27;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 32rem);
+      padding: clamp(1rem, 5vw, 2rem);
+      background: white;
+      border: 1px solid #d9e3db;
+      border-radius: 1.5rem;
+      box-shadow: 0 1rem 3rem #182b2712;
+    }
+    h1, h2, p { margin: 0 0 .75rem; }
+    h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.15; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #274e91; outline-offset: 3px; }
+    .action {
+      border: 0;
+      border-radius: .75rem;
+      padding: .65rem 1.4rem;
+      background: #234c40;
+      color: white;
+      font-weight: 700;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .25rem 1rem;
+      font-variant-numeric: tabular-nums;
+      margin: 1rem 0 .5rem;
+    }
+    #time { font-weight: 700; }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+      gap: .6rem;
+    }
+    .tile {
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: .65rem;
+      background: var(--tile);
+    }
+    #feedback { min-height: 1.6em; margin: .65rem 0 0; color: #922f38; }
+    #result { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>找色塊</h1>
+    <section id="intro">
+      <p>在 60 秒內找出每關唯一稍亮的色塊。點對加 1 分，點錯扣 3 秒。答對三關就通關！</p>
+      <button class="action" id="start" type="button">開始</button>
+    </section>
+    <section id="game" hidden>
+      <div class="stats">
+        <span id="level" tabindex="-1"></span>
+        <span id="score"></span>
+        <span id="time" role="timer"></span>
+      </div>
+      <div id="board" role="group" aria-label="色塊棋盤"></div>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section id="result" hidden>
+      <h2 id="resultTitle" tabindex="-1"></h2>
+      <p id="finalScore"></p>
+      <button class="action" id="restart" type="button">再玩一次</button>
+    </section>
+  </main>
+  <script>
+    const levels = [
+      { name: '粉綠色', size: 2, base: '#a8d9b7', answer: '#d2edda' },
+      { name: '粉藍色', size: 3, base: '#abcde9', answer: '#c6dff2' },
+      { name: '粉紅色', size: 4, base: '#edb6c7', answer: '#f4c6d4' },
+    ];
+    const intro = document.getElementById('intro');
+    const game = document.getElementById('game');
+    const result = document.getElementById('result');
+    const levelLabel = document.getElementById('level');
+    const scoreLabel = document.getElementById('score');
+    const timeLabel = document.getElementById('time');
+    const board = document.getElementById('board');
+    const feedback = document.getElementById('feedback');
+    const resultTitle = document.getElementById('resultTitle');
+    const finalScore = document.getElementById('finalScore');
+
+    let score = 0;
+    let answerIndex = 0;
+    let deadline = 0;
+    let timer = null;
+
+    function showLevel() {
+      const level = levels[score];
+      levelLabel.textContent = `第 ${score + 1} 關 · ${level.name}`;
+      scoreLabel.textContent = `${score} 分`;
+      feedback.textContent = '';
+      board.style.setProperty('--size', level.size);
+      const tileCount = level.size ** 2;
+      answerIndex = Math.floor(Math.random() * tileCount);
+      const tiles = [];
+      for (let index = 0; index < tileCount; index += 1) {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'tile';
+        tile.setAttribute('aria-label', `色塊 ${index + 1}`);
+        tile.style.setProperty('--tile', index === answerIndex ? level.answer : level.base);
+        tile.addEventListener('click', () => chooseTile(index));
+        tiles.push(tile);
+      }
+      board.replaceChildren(...tiles);
+      levelLabel.focus();
+    }
+
+    function finish(won) {
+      clearInterval(timer);
+      timer = null;
+      game.hidden = true;
+      result.hidden = false;
+      resultTitle.textContent = won ? '三關全過！' : '時間到！';
+      finalScore.textContent = `本局分數 ${score} / ${levels.length}`;
+      resultTitle.focus();
+    }
+
+    function updateTime() {
+      const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+      timeLabel.textContent = `剩餘 ${seconds} 秒`;
+      if (seconds === 0) finish(false);
+    }
+
+    function chooseTile(index) {
+      if (timer === null) return;
+      if (performance.now() >= deadline) {
+        finish(false);
+        return;
+      }
+      if (index !== answerIndex) {
+        deadline -= 3000;
+        feedback.textContent = '點錯了，扣 3 秒。';
+        updateTime();
+        return;
+      }
+      score += 1;
+      if (score === levels.length) {
+        finish(true);
+      } else {
+        showLevel();
+      }
+    }
+
+    function startGame() {
+      clearInterval(timer);
+      score = 0;
+      deadline = performance.now() + 60000;
+      intro.hidden = true;
+      result.hidden = true;
+      game.hidden = false;
+      updateTime();
+      showLevel();
+      timer = setInterval(updateTime, 100);
+    }
+
+    document.getElementById('start').addEventListener('click', startGame);
+    document.getElementById('restart').addEventListener('click', startGame);
+  </script>
+</body>
+</html>
