@@ -1,3 +1,4 @@
+import weatherCardImage from './assets/weather-card.png'
 import catTeacherImage from './assets/cat-teacher.png'
 import lowPolyImage from './assets/low-poly.png'
 
@@ -8,6 +9,14 @@ export const profile = {
 }
 
 export const projects = [
+  {
+    id: 'weather-card', title: '天氣小卡', category: '前端應用',
+    image: weatherCardImage,
+    imageAlt: '熊貓抱著一朵雲，背後有一輪太陽。',
+    summary: '用熊貓插圖呈現臺灣 22 縣市的天氣預報。',
+    description: '用 Vue 3 和 Tailwind CSS 製作天氣卡片，串接中央氣象署開放資料，顯示天氣現象、溫度、降雨機率與舒適度。可按地區篩選縣市，並切換背景音樂。',
+    tags: ['Vue 3', 'Tailwind CSS', '中央氣象署 API'],
+  },
   {
     id: 'cat-teacher', title: '貓咪老師', category: '插畫',
     image: catTeacherImage,
