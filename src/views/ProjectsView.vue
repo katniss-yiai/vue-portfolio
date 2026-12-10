@@ -35,7 +35,7 @@ function toggleFavorite(id) {
   <section>
     <header class="page-heading">
       <h1>我的作品</h1>
-      <p>收錄互動遊戲、Vue 元件練習與插畫。</p>
+      <p>收錄互動遊戲、Vue 元件練習、插畫與平面設計。</p>
     </header>
     <p class="favorite-count" aria-live="polite">♥ 已收藏 {{ favorites.length }} 件</p>
     <div class="card-grid">

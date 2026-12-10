@@ -1,9 +1,10 @@
 import catTeacherImage from './assets/cat-teacher.png'
+import lowPolyImage from './assets/low-poly.png'
 
 export const profile = {
   name: 'katniss-yiai',
   role: '前端開發學習者',
-  bio: '我用 HTML、CSS、JavaScript 和 Vue 練習把想法做成網頁。這裡收錄了我的互動遊戲、Vue 元件練習與插畫。',
+  bio: '我用 HTML、CSS、JavaScript 和 Vue 練習把想法做成網頁。這裡收錄了我的互動遊戲、Vue 元件練習、插畫與平面設計。',
 }
 
 export const projects = [
@@ -14,6 +15,14 @@ export const projects = [
     summary: '趴著休息的貓咪老師。',
     description: '用圓潤的輪廓畫出貓咪趴睡的姿態，搭配灰橘色花紋、紅色項圈和小鈴鐺。',
     tags: ['向量插畫', '角色繪圖'],
+  },
+  {
+    id: 'low-poly', title: 'Low-Poly', category: '平面設計',
+    image: lowPolyImage,
+    imageAlt: '多色三角形拼成漸層背景，中央寫著 Hello!',
+    summary: '由多色三角形與 Hello! 字樣組成的幾何海報。',
+    description: '以不規則的三角形拼接出幾何背景，讓粉紅、黃綠和藍綠色交錯，並在中央搭配帶有多邊形色塊的 Hello! 字樣。',
+    tags: ['Adobe Illustrator', '幾何構成', '海報設計'],
   },
   {
     id: 'panda-memory', title: '熊貓翻翻樂', category: '互動遊戲', theme: 'peach',
