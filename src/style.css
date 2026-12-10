@@ -103,3 +103,8 @@ h1 { margin: 0; font-size: clamp(2.3rem, 6.5vw, 4.4rem); letter-spacing: -.045em
   .card-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .project-card { transition: none; } }
+
+.image-art { background: #fdfdfd; }
+.image-art img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.detail-grid .image-art { height: clamp(260px, 44vw, 390px); }
+.detail-grid .image-art img { object-fit: contain; }

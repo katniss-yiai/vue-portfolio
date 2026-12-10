@@ -4,6 +4,7 @@ import ProfileCard from '../components/ProfileCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import { profile, projects } from '../data.js'
 
+const featuredProjects = projects.slice(0, 3)
 const router = useRouter()
 function openProject(id) {
   router.push({ name: 'project-detail', params: { id } })
@@ -18,7 +19,7 @@ function openProject(id) {
       <RouterLink class="text-button" to="/projects">全部作品 ↗</RouterLink>
     </div>
     <div class="card-grid">
-      <ProjectCard v-for="project in projects" :key="project.id" :project="project" @view-detail="openProject" />
+      <ProjectCard v-for="project in featuredProjects" :key="project.id" :project="project" @view-detail="openProject" />
     </div>
   </section>
 </template>

@@ -1,10 +1,20 @@
+import catTeacherImage from './assets/cat-teacher.png'
+
 export const profile = {
   name: 'katniss-yiai',
   role: '前端開發學習者',
-  bio: '我用 HTML、CSS、JavaScript 和 Vue 練習把想法做成網頁。這裡收錄了我的互動遊戲與元件練習。',
+  bio: '我用 HTML、CSS、JavaScript 和 Vue 練習把想法做成網頁。這裡收錄了我的互動遊戲、Vue 元件練習與插畫。',
 }
 
 export const projects = [
+  {
+    id: 'cat-teacher', title: '貓咪老師', category: '插畫',
+    image: catTeacherImage,
+    imageAlt: '一隻灰橘白相間的貓咪閉著眼睛，趴著休息。',
+    summary: '趴著休息的貓咪老師。',
+    description: '用圓潤的輪廓畫出貓咪趴睡的姿態，搭配灰橘色花紋、紅色項圈和小鈴鐺。',
+    tags: ['向量插畫', '角色繪圖'],
+  },
   {
     id: 'panda-memory', title: '熊貓翻翻樂', category: '互動遊戲', theme: 'peach',
     art: ['🐼', '🎋', '🎋', '🐼'],
